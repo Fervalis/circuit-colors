@@ -1,0 +1,788 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circuit Colors'**
+  String get appTitle;
+
+  /// No description provided for @tabPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Panel'**
+  String get tabPanel;
+
+  /// No description provided for @tabSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get tabSearch;
+
+  /// No description provided for @tabColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors'**
+  String get tabColors;
+
+  /// No description provided for @panelThreePhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Three-phase panel'**
+  String get panelThreePhase;
+
+  /// No description provided for @panelTwoPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Split-phase panel'**
+  String get panelTwoPhase;
+
+  /// No description provided for @circuitsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} circuits'**
+  String circuitsCount(int count);
+
+  /// No description provided for @lowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Low · {voltage}'**
+  String lowButton(String voltage);
+
+  /// No description provided for @highButton.
+  ///
+  /// In en, this message translates to:
+  /// **'High · {voltage}'**
+  String highButton(String voltage);
+
+  /// No description provided for @oddsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Odd (left)'**
+  String get oddsLeft;
+
+  /// No description provided for @evensRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Even (right)'**
+  String get evensRight;
+
+  /// No description provided for @phaseColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase'**
+  String get phaseColumn;
+
+  /// No description provided for @resizePanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change panel size'**
+  String get resizePanel;
+
+  /// No description provided for @colorSchemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Color schemes'**
+  String get colorSchemes;
+
+  /// No description provided for @circuitSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Circuit {number}, phase {phase}, {color}'**
+  String circuitSemantics(int number, String phase, String color);
+
+  /// No description provided for @circuitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circuit {number} · {color}'**
+  String circuitTitle(int number, String color);
+
+  /// No description provided for @circuitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase {phase} · {side} · row {row}'**
+  String circuitSubtitle(String phase, String side, int row);
+
+  /// No description provided for @sideLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get sideLeft;
+
+  /// No description provided for @sideRight.
+  ///
+  /// In en, this message translates to:
+  /// **'right'**
+  String get sideRight;
+
+  /// No description provided for @sideLeftCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get sideLeftCap;
+
+  /// No description provided for @sideRightCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get sideRightCap;
+
+  /// No description provided for @breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaker'**
+  String get breaker;
+
+  /// No description provided for @phaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase {phase}'**
+  String phaseLabel(String phase);
+
+  /// No description provided for @detailPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{side} · row {row} · {line}'**
+  String detailPosition(String side, int row, String line);
+
+  /// No description provided for @voltageDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{lineToNeutral} V to neutral · {lineToLine} V phase to phase'**
+  String voltageDetail(String lineToNeutral, String lineToLine);
+
+  /// No description provided for @poles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pole} other{{count} poles}}'**
+  String poles(int count);
+
+  /// No description provided for @polesGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of poles'**
+  String get polesGroup;
+
+  /// No description provided for @summaryOnePole.
+  ///
+  /// In en, this message translates to:
+  /// **'A 1-pole breaker takes only circuit {number}.'**
+  String summaryOnePole(int number);
+
+  /// No description provided for @summaryTwoPoles.
+  ///
+  /// In en, this message translates to:
+  /// **'A 2-pole breaker takes {numbers} and uses phases {first} and {second}.'**
+  String summaryTwoPoles(String numbers, String first, String second);
+
+  /// No description provided for @summaryThreePoles.
+  ///
+  /// In en, this message translates to:
+  /// **'A 3-pole breaker takes {numbers} and uses all three phases.'**
+  String summaryThreePoles(String numbers);
+
+  /// No description provided for @labelOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Label (optional)'**
+  String get labelOptional;
+
+  /// No description provided for @labelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. RTU-2 · roof'**
+  String get labelHint;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @shareCircuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Circuit {number}: phase {phase} ({line}) · {color}'**
+  String shareCircuit(int number, String phase, String line, String color);
+
+  /// No description provided for @shareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label: {label}'**
+  String shareLabel(String label);
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find circuit'**
+  String get searchTitle;
+
+  /// No description provided for @voltageChipSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage {voltage}, tap to change'**
+  String voltageChipSemantics(String voltage);
+
+  /// No description provided for @numberShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get numberShort;
+
+  /// No description provided for @ofCount.
+  ///
+  /// In en, this message translates to:
+  /// **'of {count}'**
+  String ofCount(int count);
+
+  /// No description provided for @typeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a circuit number'**
+  String get typeNumber;
+
+  /// No description provided for @panelHas.
+  ///
+  /// In en, this message translates to:
+  /// **'The panel has {count} circuits'**
+  String panelHas(int count);
+
+  /// No description provided for @outOfPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Circuit {number} is outside it. You can extend the panel up to that number.'**
+  String outOfPanel(int number);
+
+  /// No description provided for @extendTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend to {count}'**
+  String extendTo(int count);
+
+  /// No description provided for @sharesRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares the row with {number}'**
+  String sharesRow(int number);
+
+  /// No description provided for @lastCircuitOfPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last circuit of the panel'**
+  String get lastCircuitOfPanel;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @deleteDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete one digit'**
+  String get deleteDigit;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @sizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Panel size'**
+  String get sizeTitle;
+
+  /// No description provided for @circuitCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of circuits'**
+  String get circuitCountLabel;
+
+  /// No description provided for @removeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a row (2 circuits)'**
+  String get removeRow;
+
+  /// No description provided for @addRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a row (2 circuits)'**
+  String get addRow;
+
+  /// No description provided for @sizeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The buttons add or remove one row. If you type an odd number, the row is completed up to the next even number.'**
+  String get sizeHelp;
+
+  /// No description provided for @commonSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Common sizes'**
+  String get commonSizes;
+
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get preview;
+
+  /// No description provided for @rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows'**
+  String get rows;
+
+  /// No description provided for @lastCircuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Last circuit'**
+  String get lastCircuit;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @applyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply {count} circuits'**
+  String applyCount(int count);
+
+  /// No description provided for @schemesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which ones the panel\'s voltage selector shows.'**
+  String get schemesSubtitle;
+
+  /// No description provided for @standard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get standard;
+
+  /// No description provided for @custom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get custom;
+
+  /// No description provided for @newScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'New scheme'**
+  String get newScheme;
+
+  /// No description provided for @phasesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} phases'**
+  String phasesCount(int count);
+
+  /// No description provided for @inUseLow.
+  ///
+  /// In en, this message translates to:
+  /// **'In use · Low'**
+  String get inUseLow;
+
+  /// No description provided for @inUseHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'In use · High'**
+  String get inUseHigh;
+
+  /// No description provided for @inUseBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'In use · Low & High'**
+  String get inUseBoth;
+
+  /// No description provided for @notEditable.
+  ///
+  /// In en, this message translates to:
+  /// **'can\'t be edited'**
+  String get notEditable;
+
+  /// No description provided for @useAsLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for the Low button'**
+  String get useAsLow;
+
+  /// No description provided for @useAsHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for the High button'**
+  String get useAsHigh;
+
+  /// No description provided for @duplicateEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate and edit'**
+  String get duplicateEdit;
+
+  /// No description provided for @copyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String copyName(String name);
+
+  /// No description provided for @editScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit scheme'**
+  String get editScheme;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Building B'**
+  String get nameHint;
+
+  /// No description provided for @voltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage'**
+  String get voltage;
+
+  /// No description provided for @phases.
+  ///
+  /// In en, this message translates to:
+  /// **'Phases'**
+  String get phases;
+
+  /// No description provided for @useAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as'**
+  String get useAs;
+
+  /// No description provided for @lowShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get lowShort;
+
+  /// No description provided for @highShort.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get highShort;
+
+  /// No description provided for @tapPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a phase and pick its color'**
+  String get tapPhase;
+
+  /// No description provided for @colorForPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Color for phase {phase}'**
+  String colorForPhase(String phase);
+
+  /// No description provided for @reservedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'White, gray and green are locked: they\'re reserved for neutral and ground.'**
+  String get reservedNote;
+
+  /// No description provided for @reservedColor.
+  ///
+  /// In en, this message translates to:
+  /// **'{color} ({use, select, neutral{neutral} other{ground}})'**
+  String reservedColor(String color, String use);
+
+  /// No description provided for @deleteScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete scheme'**
+  String get deleteScheme;
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete scheme?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” will be removed from this phone.'**
+  String deleteConfirmBody(String name);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @needName.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the scheme a name.'**
+  String get needName;
+
+  /// No description provided for @distinctColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Each phase needs a different color.'**
+  String get distinctColors;
+
+  /// No description provided for @schemeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, std_low{Low voltage} std_high{High voltage} sample_orange{High · orange variant} sample_res{Residential} other{Scheme}}'**
+  String schemeName(String id);
+
+  /// No description provided for @wireColor.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, black{Black} red{Red} blue{Blue} brown{Brown} orange{Orange} yellow{Yellow} purple{Purple} pink{Pink} tan{Tan} white{White} gray{Gray} green{Green} other{Color}}'**
+  String wireColor(String id);
+
+  /// No description provided for @sideRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{side} · row {row}'**
+  String sideRow(String side, int row);
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic (phone language)'**
+  String get languageAuto;
+
+  /// No description provided for @screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen'**
+  String get screen;
+
+  /// No description provided for @keepScreenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the screen on'**
+  String get keepScreenOn;
+
+  /// No description provided for @keepScreenOnHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'While the app is open, so it doesn\'t turn off in front of the panel.'**
+  String get keepScreenOnHelp;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get about;
+
+  /// No description provided for @versionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String versionLabel(String version);
+
+  /// No description provided for @freeSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'Free software under the GNU GPL v3 license. Free of charge, no ads.'**
+  String get freeSoftware;
+
+  /// No description provided for @sourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get sourceCode;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get copied;
+
+  /// No description provided for @licenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get licenses;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

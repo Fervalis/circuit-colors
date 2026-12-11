@@ -1,0 +1,374 @@
+{
+  "@@locale": "en",
+  "appTitle": "Circuit Colors",
+  "tabPanel": "Panel",
+  "tabSearch": "Search",
+  "tabColors": "Colors",
+  "panelThreePhase": "Three-phase panel",
+  "panelTwoPhase": "Split-phase panel",
+  "circuitsCount": "{count} circuits",
+  "@circuitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lowButton": "Low · {voltage}",
+  "@lowButton": {
+    "placeholders": {
+      "voltage": {
+        "type": "String"
+      }
+    }
+  },
+  "highButton": "High · {voltage}",
+  "@highButton": {
+    "placeholders": {
+      "voltage": {
+        "type": "String"
+      }
+    }
+  },
+  "oddsLeft": "Odd (left)",
+  "evensRight": "Even (right)",
+  "phaseColumn": "Phase",
+  "resizePanel": "Change panel size",
+  "colorSchemes": "Color schemes",
+  "circuitSemantics": "Circuit {number}, phase {phase}, {color}",
+  "@circuitSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "phase": {
+        "type": "String"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitTitle": "Circuit {number} · {color}",
+  "@circuitTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitSubtitle": "Phase {phase} · {side} · row {row}",
+  "@circuitSubtitle": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "sideLeft": "left",
+  "sideRight": "right",
+  "sideLeftCap": "Left",
+  "sideRightCap": "Right",
+  "breaker": "Breaker",
+  "phaseLabel": "Phase {phase}",
+  "@phaseLabel": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "detailPosition": "{side} · row {row} · {line}",
+  "@detailPosition": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "voltageDetail": "{lineToNeutral} V to neutral · {lineToLine} V phase to phase",
+  "@voltageDetail": {
+    "placeholders": {
+      "lineToNeutral": {
+        "type": "String"
+      },
+      "lineToLine": {
+        "type": "String"
+      }
+    }
+  },
+  "poles": "{count, plural, =1{1 pole} other{{count} poles}}",
+  "@poles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "polesGroup": "Number of poles",
+  "summaryOnePole": "A 1-pole breaker takes only circuit {number}.",
+  "@summaryOnePole": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryTwoPoles": "A 2-pole breaker takes {numbers} and uses phases {first} and {second}.",
+  "@summaryTwoPoles": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryThreePoles": "A 3-pole breaker takes {numbers} and uses all three phases.",
+  "@summaryThreePoles": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "labelOptional": "Label (optional)",
+  "labelHint": "e.g. RTU-2 · roof",
+  "share": "Share",
+  "done": "Done",
+  "shareCircuit": "Circuit {number}: phase {phase} ({line}) · {color}",
+  "@shareCircuit": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "phase": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      },
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "shareLabel": "Label: {label}",
+  "@shareLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTitle": "Find circuit",
+  "voltageChipSemantics": "Voltage {voltage}, tap to change",
+  "@voltageChipSemantics": {
+    "placeholders": {
+      "voltage": {
+        "type": "String"
+      }
+    }
+  },
+  "numberShort": "No.",
+  "ofCount": "of {count}",
+  "@ofCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "typeNumber": "Type a circuit number",
+  "panelHas": "The panel has {count} circuits",
+  "@panelHas": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outOfPanel": "Circuit {number} is outside it. You can extend the panel up to that number.",
+  "@outOfPanel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "extendTo": "Extend to {count}",
+  "@extendTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharesRow": "Shares the row with {number}",
+  "@sharesRow": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "lastCircuitOfPanel": "Last circuit of the panel",
+  "clear": "Clear",
+  "clearAll": "Clear all",
+  "deleteDigit": "Delete one digit",
+  "back": "Back",
+  "sizeTitle": "Panel size",
+  "circuitCountLabel": "Number of circuits",
+  "removeRow": "Remove a row (2 circuits)",
+  "addRow": "Add a row (2 circuits)",
+  "sizeHelp": "The buttons add or remove one row. If you type an odd number, the row is completed up to the next even number.",
+  "commonSizes": "Common sizes",
+  "preview": "Preview",
+  "rows": "Rows",
+  "lastCircuit": "Last circuit",
+  "reset": "Reset",
+  "applyCount": "Apply {count} circuits",
+  "@applyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "schemesSubtitle": "Choose which ones the panel's voltage selector shows.",
+  "standard": "Standard",
+  "custom": "Custom",
+  "newScheme": "New scheme",
+  "phasesCount": "{count} phases",
+  "@phasesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inUseLow": "In use · Low",
+  "inUseHigh": "In use · High",
+  "inUseBoth": "In use · Low & High",
+  "notEditable": "can't be edited",
+  "useAsLow": "Use for the Low button",
+  "useAsHigh": "Use for the High button",
+  "duplicateEdit": "Duplicate and edit",
+  "copyName": "{name} (copy)",
+  "@copyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editScheme": "Edit scheme",
+  "save": "Save",
+  "name": "Name",
+  "nameHint": "e.g. Building B",
+  "voltage": "Voltage",
+  "phases": "Phases",
+  "useAs": "Use as",
+  "lowShort": "Low",
+  "highShort": "High",
+  "tapPhase": "Tap a phase and pick its color",
+  "colorForPhase": "Color for phase {phase}",
+  "@colorForPhase": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "reservedNote": "White, gray and green are locked: they're reserved for neutral and ground.",
+  "reservedColor": "{color} ({use, select, neutral{neutral} other{ground}})",
+  "@reservedColor": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      },
+      "use": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteScheme": "Delete scheme",
+  "deleteConfirmTitle": "Delete scheme?",
+  "deleteConfirmBody": "“{name}” will be removed from this phone.",
+  "@deleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "needName": "Give the scheme a name.",
+  "distinctColors": "Each phase needs a different color.",
+  "schemeName": "{id, select, std_low{Low voltage} std_high{High voltage} sample_orange{High · orange variant} sample_res{Residential} other{Scheme}}",
+  "@schemeName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "wireColor": "{id, select, black{Black} red{Red} blue{Blue} brown{Brown} orange{Orange} yellow{Yellow} purple{Purple} pink{Pink} tan{Tan} white{White} gray{Gray} green{Green} other{Color}}",
+  "@wireColor": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "sideRow": "{side} · row {row}",
+  "@sideRow": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "settings": "Settings",
+  "language": "Language",
+  "languageAuto": "Automatic (phone language)",
+  "screen": "Screen",
+  "keepScreenOn": "Keep the screen on",
+  "keepScreenOnHelp": "While the app is open, so it doesn't turn off in front of the panel.",
+  "about": "About",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "freeSoftware": "Free software under the GNU GPL v3 license. Free of charge, no ads.",
+  "sourceCode": "Source code",
+  "copied": "Link copied",
+  "licenses": "Licenses"
+}
