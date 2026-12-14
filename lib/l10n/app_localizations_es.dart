@@ -104,12 +104,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String poles(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count polos',
-      one: '1 polo',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count polos', one: '1 polo');
     return '$_temp0';
   }
 
@@ -244,8 +239,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get schemesSubtitle =>
-      'Elige cuál aparece en el selector de voltaje del panel.';
+  String get schemesSubtitle => 'Elige cuál aparece en el selector de voltaje del panel.';
 
   @override
   String get standard => 'Estándar';
@@ -323,15 +317,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get reservedNote =>
-      'Blanco, gris y verde quedan bloqueados: se reservan para neutro y tierra.';
+  String get reservedNote => 'Blanco, gris y verde quedan bloqueados: se reservan para neutro y tierra.';
 
   @override
   String reservedColor(String color, String use) {
-    String _temp0 = intl.Intl.selectLogic(use, {
-      'neutral': 'neutro',
-      'other': 'tierra',
-    });
+    String _temp0 = intl.Intl.selectLogic(use, {'neutral': 'neutro', 'other': 'tierra'});
     return '$color ($_temp0)';
   }
 
@@ -411,8 +401,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get keepScreenOn => 'Mantener la pantalla encendida';
 
   @override
-  String get keepScreenOnHelp =>
-      'Mientras la app está abierta, para que no se apague frente al panel.';
+  String get keepScreenOnHelp => 'Mientras la app está abierta, para que no se apague frente al panel.';
 
   @override
   String get about => 'Acerca de';
@@ -423,8 +412,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get freeSoftware =>
-      'Software libre con licencia GNU GPL v3. Gratis y sin anuncios.';
+  String get freeSoftware => 'Software libre con licencia GNU GPL v3. Gratis y sin anuncios.';
 
   @override
   String get sourceCode => 'Código fuente';
@@ -434,4 +422,545 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get licenses => 'Licencias';
+
+  @override
+  String get privacyPolicy => 'Política de privacidad';
+
+  @override
+  String get clearLabel => 'Borrar etiqueta';
+
+  @override
+  String get labelAutosave => 'Se guarda automáticamente con los polos del breaker.';
+
+  @override
+  String directoryTitle(int count) {
+    return 'Directorio del panel · $count circuitos';
+  }
+
+  @override
+  String get feedback => 'Sugerencias';
+
+  @override
+  String get feedbackHelp =>
+      'Ideas, un código de colores que se use en tu zona o algo que no funcione: lo leemos todo.';
+
+  @override
+  String get sendSuggestion => 'Enviar una sugerencia por correo';
+
+  @override
+  String get reportIssue => 'Reportar un problema en GitHub';
+
+  @override
+  String suggestionSubject(String version) {
+    return 'Circuit Colors $version: sugerencia';
+  }
+
+  @override
+  String get emailCopied => 'Dirección copiada';
+
+  @override
+  String get panels => 'Paneles';
+
+  @override
+  String get mainPanel => 'Panel principal';
+
+  @override
+  String get newPanel => 'Nuevo panel';
+
+  @override
+  String defaultPanelName(int number) {
+    return 'Panel $number';
+  }
+
+  @override
+  String get panelName => 'Nombre del panel';
+
+  @override
+  String get panelNameHint => 'Ej. LP-1 · planta 2';
+
+  @override
+  String get create => 'Crear';
+
+  @override
+  String get openBadge => 'Abierto';
+
+  @override
+  String labelsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count etiquetas',
+      one: '1 etiqueta',
+      zero: 'sin etiquetas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String panelActions(String name) {
+    return 'Opciones de $name';
+  }
+
+  @override
+  String get rename => 'Cambiar nombre';
+
+  @override
+  String get duplicate => 'Duplicar';
+
+  @override
+  String get deletePanel => 'Borrar panel';
+
+  @override
+  String deletePanelTitle(String name) {
+    return '¿Borrar $name?';
+  }
+
+  @override
+  String deletePanelBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se borrarán el panel y sus $count etiquetas. No se puede deshacer.',
+      one: 'Se borrarán el panel y su etiqueta. No se puede deshacer.',
+      zero: 'Se borrará el panel. No se puede deshacer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lastPanelNote => 'Es tu único panel: crea otro para poder borrarlo.';
+
+  @override
+  String switchPanel(String name) {
+    return 'Panel $name, tocar para cambiar';
+  }
+
+  @override
+  String get panelsHelp =>
+      'Cada panel guarda su tamaño, su voltaje y las etiquetas de sus breakers. Los esquemas de colores son comunes.';
+
+  @override
+  String get amps => 'Amperaje';
+
+  @override
+  String ampsValue(int amps) {
+    return '$amps A';
+  }
+
+  @override
+  String get other => 'Otro';
+
+  @override
+  String get otherAmpsTitle => 'Amperaje del breaker (A)';
+
+  @override
+  String get wire => 'Cable';
+
+  @override
+  String get more => 'Más';
+
+  @override
+  String get moreGaugesTitle => 'Calibre del cable';
+
+  @override
+  String get copper => 'Cobre';
+
+  @override
+  String get aluminum => 'Aluminio';
+
+  @override
+  String necOk(String gauge, String material, int max) {
+    String _temp0 = intl.Intl.selectLogic(material, {'al': 'aluminio', 'other': 'cobre'});
+    return '$gauge de $_temp0 admite hasta $max A (NEC 240.4(D))';
+  }
+
+  @override
+  String necWarn(String gauge, String material, int max) {
+    String _temp0 = intl.Intl.selectLogic(material, {'al': 'aluminio', 'other': 'cobre'});
+    return '$gauge de $_temp0: el NEC 240.4(D) permite hasta $max A. Revísalo, salvo que aplique una excepción (motor, A/A, derivación…).';
+  }
+
+  @override
+  String get necMarkReviewed => 'Aplica una excepción';
+
+  @override
+  String get necReviewed => 'Revisado: aplica una excepción del NEC.';
+
+  @override
+  String get undo => 'Deshacer';
+
+  @override
+  String get torque => 'Torque';
+
+  @override
+  String get torqueHint => 'Usa el valor impreso en el breaker.';
+
+  @override
+  String torqueFromPanel(String value) {
+    return 'Valor del panel: $value';
+  }
+
+  @override
+  String get torqued => 'Apretado con torquímetro';
+
+  @override
+  String get viewColors => 'Fases';
+
+  @override
+  String get viewWires => 'Cables y torque';
+
+  @override
+  String get noData => 'Sin datos';
+
+  @override
+  String necShort(String gauge, int max) {
+    return '$gauge: máx. $max A';
+  }
+
+  @override
+  String get panelDirectory => 'Directorio del panel';
+
+  @override
+  String torquedProgress(int done, int total) {
+    return '$done de $total apretados';
+  }
+
+  @override
+  String filterAll(int count) {
+    return 'Todos · $count';
+  }
+
+  @override
+  String filterNotTorqued(int count) {
+    return 'Sin apretar · $count';
+  }
+
+  @override
+  String filterWarnings(int count) {
+    return 'Avisos · $count';
+  }
+
+  @override
+  String get colCircuit => 'Cto.';
+
+  @override
+  String get colBreaker => 'Breaker';
+
+  @override
+  String get colWire => 'Cable';
+
+  @override
+  String get directoryEmpty =>
+      'Todavía no hay datos de cables. Abre un circuito, toca Breaker y escribe su amperaje, cable y torque.';
+
+  @override
+  String get panelValues => 'Valores del panel';
+
+  @override
+  String get panelValuesHelp => 'Marca de los breakers y torque por defecto';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get brandSeries => 'Marca y serie';
+
+  @override
+  String get brandHint => 'Como dice la etiqueta del panel';
+
+  @override
+  String get defaultTorque => 'Torque por defecto';
+
+  @override
+  String get rangeSmall => 'Cable 14–10 AWG';
+
+  @override
+  String get rangeMedium => 'Cable 8–4 AWG';
+
+  @override
+  String get rangeLarge => 'Cable 3 AWG o mayor';
+
+  @override
+  String get defaultTorqueHelp => 'Se usa en cada breaker sin valor propio. Cópialo de la etiqueta del fabricante.';
+
+  @override
+  String get wiresSection => 'Cables y torque';
+
+  @override
+  String get torqueUnit => 'Unidad de torque';
+
+  @override
+  String get necCheckTitle => 'Aviso NEC de calibre';
+
+  @override
+  String get necCheckHelp =>
+      'Avisa cuando un breaker es mayor de lo que admite su cable: 240.4(D) para 14–10 AWG y la tabla 310.16 a 75 °C para calibres mayores. No aplica reducciones por cantidad de conductores ni temperatura. Es un recordatorio, no una revisión del código.';
+
+  @override
+  String get csvHeader => 'Circuitos,Polos,Amperios,Cable,Material,Torque (lb-in),Torque (N·m),Apretado,Etiqueta,Notas';
+
+  @override
+  String markTorqued(String circuits) {
+    return 'Apretado, circuito $circuits';
+  }
+
+  @override
+  String tightenedOn(String date) {
+    return 'Apretado el $date';
+  }
+
+  @override
+  String get tutorialWelcomeTitle => 'Bienvenido a Circuit Colors';
+
+  @override
+  String get tutorialWelcomeBody =>
+      'Esta app te muestra de qué color es el cable de cada circuito de tu panel eléctrico y te ayuda a anotar qué conecta cada breaker. Todo se queda en tu teléfono.';
+
+  @override
+  String get tutorialTakeTour => 'Ver cómo se usa';
+
+  @override
+  String get tutorialSkip => 'Saltar';
+
+  @override
+  String get tutorialNext => 'Siguiente';
+
+  @override
+  String get tutorialBack => 'Atrás';
+
+  @override
+  String get tutorialDone => 'Empezar';
+
+  @override
+  String tutorialPage(int page, int total) {
+    return 'Paso $page de $total';
+  }
+
+  @override
+  String get seeTutorial => 'Volver a hacer el tutorial';
+
+  @override
+  String necOkAmpacity(String gauge, String material, int ampacity, int max) {
+    String _temp0 = intl.Intl.selectLogic(material, {'al': 'aluminio', 'other': 'cobre'});
+    return '$gauge de $_temp0: $ampacity A a 75 °C (NEC 310.16), breaker de hasta $max A (240.4(B))';
+  }
+
+  @override
+  String necWarnAmpacity(String gauge, String material, int ampacity, int max) {
+    String _temp0 = intl.Intl.selectLogic(material, {'al': 'aluminio', 'other': 'cobre'});
+    return '$gauge de $_temp0: la tabla NEC 310.16 da $ampacity A a 75 °C, así que el breaker puede ser de hasta $max A (240.4(B)). Revísalo, salvo que aplique una excepción (motor, A/A, derivación…).';
+  }
+
+  @override
+  String get helpSection => 'Ayuda';
+
+  @override
+  String get seeTutorialHelp => 'Dónde está cada función y cómo se usa, con capturas';
+
+  @override
+  String get cardStyleSection => 'Estilo de los circuitos';
+
+  @override
+  String get cardStyleClassic => 'Clásico';
+
+  @override
+  String get cardStyleClassicHelp => 'Una píldora de color en cada circuito';
+
+  @override
+  String get cardStyleDot => 'Punto';
+
+  @override
+  String get cardStyleDotHelp => 'Un punto pequeño y el nombre del color';
+
+  @override
+  String get cardStyleRow => 'Por fila';
+
+  @override
+  String get cardStyleRowHelp => 'El color una sola vez por fila, en la columna central';
+
+  @override
+  String get cardStyleMirror => 'Equilibrado';
+
+  @override
+  String get cardStyleMirrorHelp => 'Tarjetas en espejo, con el número hacia el centro';
+
+  @override
+  String get noLabel => 'Sin etiqueta';
+
+  @override
+  String get cardStyleStrip => 'Franja';
+
+  @override
+  String get cardStyleStripHelp => 'Una franja de color en el borde, como en Cables y torque';
+
+  @override
+  String get poleTapHint => 'Toca el circuito de arriba o de abajo para unirlo a este breaker.';
+
+  @override
+  String get poleThis => 'Este circuito';
+
+  @override
+  String get poleJoined => 'Unido · toca para soltarlo';
+
+  @override
+  String get poleTapToJoin => 'Toca para unirlo';
+
+  @override
+  String get poleOtherBreaker => 'En otro breaker · toca para unirlo';
+
+  @override
+  String poleMax(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Máximo $count polos');
+    return '$_temp0';
+  }
+
+  @override
+  String poleRowSemantics(int number, String color, String phase, String note) {
+    return 'Circuito $number, $color, fase $phase. $note';
+  }
+
+  @override
+  String get notes => 'Notas';
+
+  @override
+  String get notesHint => 'Ej.: comparte neutro con el 14';
+
+  @override
+  String get notesHelp => 'Se guarda automáticamente. Aparece en el directorio y en el CSV.';
+
+  @override
+  String get photos => 'Fotos';
+
+  @override
+  String photosCount(int count, int max) {
+    return '$count de $max';
+  }
+
+  @override
+  String get photosHelp => 'Cámara o galería. Toca una foto para verla en grande.';
+
+  @override
+  String get addPhoto => 'Añadir foto';
+
+  @override
+  String get takePhoto => 'Tomar una foto';
+
+  @override
+  String get choosePhoto => 'Elegir de la galería';
+
+  @override
+  String get deletePhoto => 'Borrar foto';
+
+  @override
+  String get deletePhotoBody => 'La foto se quita de este breaker y del teléfono.';
+
+  @override
+  String photoSemantics(int number) {
+    return 'Foto $number';
+  }
+
+  @override
+  String get hasNotes => 'Tiene notas';
+
+  @override
+  String get hasPhotos => 'Tiene fotos';
+
+  @override
+  String get appearance => 'Apariencia';
+
+  @override
+  String get themeSystem => 'Automático (como el teléfono)';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get tutPanelTitle => 'Este es tu panel';
+
+  @override
+  String get tutPanelBody =>
+      'Cada recuadro es un circuito, con el mismo número que en tu panel real. La raya de color es el color de su cable.';
+
+  @override
+  String get tutVoltageTitle => 'Elige el voltaje';
+
+  @override
+  String get tutVoltageBody =>
+      'Mira la etiqueta dentro de la puerta del panel. Si dice 120/208 V, toca Bajo; si dice 277/480 V, toca Alto. Los colores cambian solos.';
+
+  @override
+  String get tutSizeTitle => '¿Cuántos circuitos tiene?';
+
+  @override
+  String get tutSizeBody => 'Si tu panel tiene más o menos circuitos, toca este botón y cambia el número.';
+
+  @override
+  String get tutCircuitTitle => 'Toca un circuito';
+
+  @override
+  String get tutCircuitBody => 'Abajo aparece una tarjeta con el color de su cable y su fase (A, B o C).';
+
+  @override
+  String get tutBreakerTitle => 'Abre el breaker';
+
+  @override
+  String get tutBreakerBody => 'Toca Breaker para anotar qué conecta ese circuito.';
+
+  @override
+  String get tutLabelTitle => 'Escribe qué conecta';
+
+  @override
+  String get tutLabelBody => 'Por ejemplo «Calentador de agua» o «Cocina». Se guarda solo: no hay que pulsar nada más.';
+
+  @override
+  String get tutPolesTitle => 'Breakers dobles o triples';
+
+  @override
+  String get tutPolesBody =>
+      'Algunos breakers ocupan 2 o 3 espacios. Toca el circuito de arriba o de abajo, el que tiene +, para unirlo a este breaker.';
+
+  @override
+  String get tutPhotosTitle => 'Notas y fotos';
+
+  @override
+  String get tutPhotosBody =>
+      'Escribe lo que quieras recordar y añade hasta 6 fotos, con la cámara o desde la galería.';
+
+  @override
+  String get tutWireTitle => 'Amperaje, cable y torque';
+
+  @override
+  String get tutWireBody =>
+      'Opcional. Si los conoces, toca los números impresos en el breaker y en el cable. La app te avisa si el cable es muy delgado para ese breaker.';
+
+  @override
+  String get tutDirectoryTitle => 'Todo el panel en una lista';
+
+  @override
+  String get tutDirectoryBody =>
+      'Este botón muestra todos los breakers en una lista. Desde ahí puedes marcar los que ya apretaste, compartir la lista o enviarla como hoja de cálculo.';
+
+  @override
+  String get tutPanelsTitle => '¿Tienes más de un panel?';
+
+  @override
+  String get tutPanelsBody =>
+      'Toca el nombre para cambiar de panel, crear uno nuevo o cambiarle el nombre. Cada panel guarda sus propios datos.';
+
+  @override
+  String get tutSearchTitle => 'Buscar y Colores';
+
+  @override
+  String get tutSearchBody =>
+      'En Buscar escribes un número de circuito y ves su color al instante. En Colores puedes usar otros colores de cable si tu obra los pide.';
+
+  @override
+  String get tutSettingsTitle => 'Ajustes';
+
+  @override
+  String get tutSettingsBody =>
+      'Aquí cambias el idioma, el modo oscuro y otras opciones. También puedes volver a ver esta guía.';
 }

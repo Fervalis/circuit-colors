@@ -28,7 +28,7 @@ class _LookupScreenState extends State<LookupScreen> {
     final n = int.tryParse(_digits) ?? 0;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: C.overlay,
       child: SafeArea(
         bottom: false,
         child: Column(
@@ -41,11 +41,11 @@ class _LookupScreenState extends State<LookupScreen> {
                   Expanded(
                     child: Text(
                       context.t.searchTitle,
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: C.ink),
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: C.ink),
                     ),
                   ),
                   Tap(
-                    color: Colors.white,
+                    color: C.card,
                     radius: 20,
                     border: Border.all(color: C.lineStrong),
                     semanticsLabel: context.t.voltageChipSemantics(store.scheme.voltage),
@@ -56,7 +56,7 @@ class _LookupScreenState extends State<LookupScreen> {
                       alignment: Alignment.center,
                       child: Text(
                         store.scheme.voltage,
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: C.ink),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: C.ink),
                       ),
                     ),
                   ),
@@ -74,7 +74,7 @@ class _LookupScreenState extends State<LookupScreen> {
                       height: 84,
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: C.card,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(color: C.ink, width: 2),
                       ),
@@ -83,14 +83,10 @@ class _LookupScreenState extends State<LookupScreen> {
                           Expanded(child: Text(context.t.numberShort, style: _hint)),
                           Text(
                             _digits.isEmpty ? '–' : _digits,
-                            style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w900, color: C.ink),
+                            style: TextStyle(fontSize: 56, fontWeight: FontWeight.w900, color: C.ink),
                           ),
                           Expanded(
-                            child: Text(
-                              context.t.ofCount(store.count),
-                              textAlign: TextAlign.right,
-                              style: _hint,
-                            ),
+                            child: Text(context.t.ofCount(store.count), textAlign: TextAlign.right, style: _hint),
                           ),
                         ],
                       ),
@@ -135,7 +131,7 @@ class _LookupScreenState extends State<LookupScreen> {
     );
   }
 
-  static const _hint = TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: C.muted);
+  static TextStyle get _hint => TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: C.muted);
 
   Widget _key(String k) {
     switch (k) {
@@ -148,7 +144,7 @@ class _LookupScreenState extends State<LookupScreen> {
           child: Center(
             child: Text(
               context.t.clear,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: C.ink),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: C.ink),
             ),
           ),
         );
@@ -157,20 +153,18 @@ class _LookupScreenState extends State<LookupScreen> {
           color: C.chipStrong,
           radius: 16,
           semanticsLabel: context.t.deleteDigit,
-          onTap: _digits.isEmpty
-              ? null
-              : () => setState(() => _digits = _digits.substring(0, _digits.length - 1)),
+          onTap: _digits.isEmpty ? null : () => setState(() => _digits = _digits.substring(0, _digits.length - 1)),
           child: const Center(child: Ico(Ico.backspace, size: 28)),
         );
       default:
         return Tap(
-          color: Colors.white,
+          color: C.card,
           radius: 16,
           onTap: () => _add(k),
           child: Center(
             child: Text(
               k,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: C.ink),
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: C.ink),
             ),
           ),
         );
@@ -184,7 +178,7 @@ class _LookupScreenState extends State<LookupScreen> {
         alignment: Alignment.center,
         child: Text(
           context.t.typeNumber,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: C.muted),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: C.muted),
         ),
       );
     }
@@ -193,7 +187,7 @@ class _LookupScreenState extends State<LookupScreen> {
       return Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: C.card,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: C.lineStrong, width: 2),
         ),
@@ -203,10 +197,10 @@ class _LookupScreenState extends State<LookupScreen> {
           children: [
             Text(
               context.t.panelHas(store.count),
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: C.ink),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: C.ink),
             ),
             const SizedBox(height: 12),
-            Text(context.t.outOfPanel(n), style: const TextStyle(fontSize: 15, color: C.muted)),
+            Text(context.t.outOfPanel(n), style: TextStyle(fontSize: 15, color: C.muted)),
             const SizedBox(height: 12),
             IntrinsicWidth(
               child: PrimaryButton(
@@ -228,7 +222,7 @@ class _LookupScreenState extends State<LookupScreen> {
       decoration: BoxDecoration(
         color: info.wire.color,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0x26000000)),
+        border: Border.all(color: C.wireRing),
       ),
       child: DefaultTextStyle(
         style: TextStyle(fontFamily: 'Lato', fontSize: 15, fontWeight: FontWeight.w700, color: fg),
@@ -240,9 +234,7 @@ class _LookupScreenState extends State<LookupScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('${context.t.phaseLabel(info.phase)} · ${info.line}'),
-                Text(
-                  context.t.sideRow(info.isLeft ? context.t.sideLeftCap : context.t.sideRightCap, info.row),
-                ),
+                Text(context.t.sideRow(info.isLeft ? context.t.sideLeftCap : context.t.sideRightCap, info.row)),
               ],
             ),
             FittedBox(
@@ -254,9 +246,12 @@ class _LookupScreenState extends State<LookupScreen> {
               ),
             ),
             Text(
-              info.rowPartner <= store.count
-                  ? context.t.sharesRow(info.rowPartner)
-                  : context.t.lastCircuitOfPanel,
+              [
+                info.rowPartner <= store.count ? context.t.sharesRow(info.rowPartner) : context.t.lastCircuitOfPanel,
+                ?store.labelOf(n),
+              ].join(' · '),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ],
         ),

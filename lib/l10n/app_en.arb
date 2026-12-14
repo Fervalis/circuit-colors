@@ -370,5 +370,390 @@
   "freeSoftware": "Free software under the GNU GPL v3 license. Free of charge, no ads.",
   "sourceCode": "Source code",
   "copied": "Link copied",
-  "licenses": "Licenses"
+  "licenses": "Licenses",
+  "privacyPolicy": "Privacy policy",
+  "clearLabel": "Clear label",
+  "labelAutosave": "Saved automatically with the breaker's poles.",
+  "directoryTitle": "Panel directory · {count} circuits",
+  "@directoryTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedback": "Suggestions",
+  "feedbackHelp": "Ideas, a color code your area uses, or something that doesn't work: we read everything.",
+  "sendSuggestion": "Send a suggestion by email",
+  "reportIssue": "Report a problem on GitHub",
+  "suggestionSubject": "Circuit Colors {version}: suggestion",
+  "@suggestionSubject": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "emailCopied": "Address copied",
+  "panels": "Panels",
+  "mainPanel": "Main panel",
+  "newPanel": "New panel",
+  "defaultPanelName": "Panel {number}",
+  "@defaultPanelName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "panelName": "Panel name",
+  "panelNameHint": "e.g. LP-1 · 2nd floor",
+  "create": "Create",
+  "openBadge": "Open",
+  "labelsShort": "{count, plural, =0{no labels} =1{1 label} other{{count} labels}}",
+  "@labelsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "panelActions": "Options for {name}",
+  "@panelActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rename": "Rename",
+  "duplicate": "Duplicate",
+  "deletePanel": "Delete panel",
+  "deletePanelTitle": "Delete {name}?",
+  "@deletePanelTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePanelBody": "{count, plural, =0{The panel will be deleted. This can't be undone.} =1{The panel and its label will be deleted. This can't be undone.} other{The panel and its {count} labels will be deleted. This can't be undone.}}",
+  "@deletePanelBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastPanelNote": "This is your only panel: create another one to delete it.",
+  "switchPanel": "Panel {name}, tap to change",
+  "@switchPanel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelsHelp": "Each panel keeps its own size, voltage and breaker labels. Color schemes are shared.",
+  "amps": "Amperage",
+  "ampsValue": "{amps} A",
+  "@ampsValue": {
+    "placeholders": {
+      "amps": {
+        "type": "int"
+      }
+    }
+  },
+  "other": "Other",
+  "otherAmpsTitle": "Breaker rating (A)",
+  "wire": "Wire",
+  "more": "More",
+  "moreGaugesTitle": "Wire size",
+  "copper": "Copper",
+  "aluminum": "Aluminum",
+  "necOk": "{gauge} {material, select, al{aluminum} other{copper}} allows up to {max} A (NEC 240.4(D))",
+  "@necOk": {
+    "placeholders": {
+      "gauge": {
+        "type": "String"
+      },
+      "material": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "necWarn": "{gauge} {material, select, al{aluminum} other{copper}}: NEC 240.4(D) allows up to {max} A. Check it, unless an exception applies (motor, A/C, tap…).",
+  "@necWarn": {
+    "placeholders": {
+      "gauge": {
+        "type": "String"
+      },
+      "material": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "necMarkReviewed": "An exception applies",
+  "necReviewed": "Checked: an NEC exception applies.",
+  "undo": "Undo",
+  "torque": "Torque",
+  "torqueHint": "Use the value printed on the breaker.",
+  "torqueFromPanel": "Panel default: {value}",
+  "@torqueFromPanel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "torqued": "Tightened with a torque tool",
+  "viewColors": "Phases",
+  "viewWires": "Wires & torque",
+  "noData": "No data",
+  "necShort": "{gauge}: max. {max} A",
+  "@necShort": {
+    "placeholders": {
+      "gauge": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "panelDirectory": "Panel directory",
+  "torquedProgress": "{done} of {total} tightened",
+  "@torquedProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "filterAll": "All · {count}",
+  "@filterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterNotTorqued": "Not tightened · {count}",
+  "@filterNotTorqued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterWarnings": "Warnings · {count}",
+  "@filterWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "colCircuit": "Ckt.",
+  "colBreaker": "Breaker",
+  "colWire": "Wire",
+  "directoryEmpty": "No wire data yet. Open a circuit, tap Breaker and fill in its amperage, wire and torque.",
+  "panelValues": "Panel values",
+  "panelValuesHelp": "Breaker brand and default torque",
+  "exportCsv": "Export CSV",
+  "brandSeries": "Brand and series",
+  "brandHint": "As on the panel label",
+  "defaultTorque": "Default torque",
+  "rangeSmall": "Wire 14–10 AWG",
+  "rangeMedium": "Wire 8–4 AWG",
+  "rangeLarge": "Wire 3 AWG and larger",
+  "defaultTorqueHelp": "Used for each breaker without its own value. Copy it from the manufacturer's label.",
+  "wiresSection": "Wires and torque",
+  "torqueUnit": "Torque unit",
+  "necCheckTitle": "NEC wire-size notice",
+  "necCheckHelp": "Warns when a breaker is larger than its wire allows: 240.4(D) for 14–10 AWG, Table 310.16 at 75 °C for larger sizes. It doesn't apply derating for conduit fill or temperature. A reminder, not a code check.",
+  "csvHeader": "Circuits,Poles,Amps,Wire,Material,Torque (lb-in),Torque (N·m),Tightened,Label,Notes",
+  "markTorqued": "Tightened, circuit {circuits}",
+  "@markTorqued": {
+    "placeholders": {
+      "circuits": {
+        "type": "String"
+      }
+    }
+  },
+  "tightenedOn": "Tightened on {date}",
+  "@tightenedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorialWelcomeTitle": "Welcome to Circuit Colors",
+  "tutorialWelcomeBody": "This app shows the wire color of every circuit in your electrical panel and helps you write down what each breaker powers. Everything stays on your phone.",
+  "tutorialTakeTour": "Show me how",
+  "tutorialSkip": "Skip",
+  "tutorialNext": "Next",
+  "tutorialBack": "Back",
+  "tutorialDone": "Start",
+  "tutorialPage": "Step {page} of {total}",
+  "@tutorialPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "seeTutorial": "Take the tutorial again",
+  "necOkAmpacity": "{gauge} {material, select, al{aluminum} other{copper}}: {ampacity} A at 75 °C (NEC 310.16), breaker up to {max} A (240.4(B))",
+  "@necOkAmpacity": {
+    "placeholders": {
+      "gauge": {
+        "type": "String"
+      },
+      "material": {
+        "type": "String"
+      },
+      "ampacity": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "necWarnAmpacity": "{gauge} {material, select, al{aluminum} other{copper}}: NEC 310.16 gives {ampacity} A at 75 °C, so the breaker can be up to {max} A (240.4(B)). Check it, unless an exception applies (motor, A/C, tap…).",
+  "@necWarnAmpacity": {
+    "placeholders": {
+      "gauge": {
+        "type": "String"
+      },
+      "material": {
+        "type": "String"
+      },
+      "ampacity": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "helpSection": "Help",
+  "seeTutorialHelp": "Where each feature is and how to use it, with screenshots",
+  "cardStyleSection": "Circuit style",
+  "cardStyleClassic": "Classic",
+  "cardStyleClassicHelp": "A color pill on every circuit",
+  "cardStyleDot": "Dot",
+  "cardStyleDotHelp": "A small dot and the color name",
+  "cardStyleRow": "By row",
+  "cardStyleRowHelp": "Color once per row, in the middle column",
+  "cardStyleMirror": "Balanced",
+  "cardStyleMirrorHelp": "Mirrored cards, numbers toward the center",
+  "noLabel": "No label",
+  "cardStyleStrip": "Strip",
+  "cardStyleStripHelp": "A color strip on the outer edge, like Wires & torque",
+  "@poleMax": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@poleRowSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "color": {
+        "type": "String"
+      },
+      "phase": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "poleTapHint": "Tap the circuit above or below to join it to this breaker.",
+  "poleThis": "This circuit",
+  "poleJoined": "Joined · tap to release",
+  "poleTapToJoin": "Tap to join",
+  "poleOtherBreaker": "In another breaker · tap to join",
+  "poleMax": "{count, plural, other{Up to {count} poles}}",
+  "poleRowSemantics": "Circuit {number}, {color}, phase {phase}. {note}",
+  "notes": "Notes",
+  "notesHint": "Ex.: shares a neutral with 14",
+  "notesHelp": "Saved automatically. Shows in the directory and the CSV.",
+  "photos": "Photos",
+  "photosCount": "{count} of {max}",
+  "photosHelp": "Camera or gallery. Tap a photo to see it full size.",
+  "addPhoto": "Add photo",
+  "takePhoto": "Take a photo",
+  "choosePhoto": "Choose from the gallery",
+  "deletePhoto": "Delete photo",
+  "deletePhotoBody": "The photo is removed from this breaker and from the phone.",
+  "photoSemantics": "Photo {number}",
+  "hasNotes": "Has notes",
+  "hasPhotos": "Has photos",
+  "@photosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "appearance": "Appearance",
+  "themeSystem": "Automatic (follow the phone)",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "tutPanelTitle": "This is your panel",
+  "tutPanelBody": "Each box is a circuit, with the same number as in your real panel. The colored stripe is the color of its wire.",
+  "tutVoltageTitle": "Pick the voltage",
+  "tutVoltageBody": "Look at the label inside your panel door. If it says 120/208 V, tap Low; if it says 277/480 V, tap High. The colors change by themselves.",
+  "tutSizeTitle": "How many circuits?",
+  "tutSizeBody": "If your panel has more or fewer circuits, tap this button and change the number.",
+  "tutCircuitTitle": "Tap a circuit",
+  "tutCircuitBody": "A card appears at the bottom with its wire color and its phase (A, B or C).",
+  "tutBreakerTitle": "Open the breaker",
+  "tutBreakerBody": "Tap Breaker to write down what that circuit powers.",
+  "tutLabelTitle": "Write what it powers",
+  "tutLabelBody": "For example \"Water heater\" or \"Kitchen\". It saves by itself: there is nothing else to press.",
+  "tutPolesTitle": "Double or triple breakers",
+  "tutPolesBody": "Some breakers take up 2 or 3 spaces. Tap the circuit above or below, the one with +, to join it to this breaker.",
+  "tutPhotosTitle": "Notes and photos",
+  "tutPhotosBody": "Write anything you want to remember and add up to 6 photos, from the camera or your gallery.",
+  "tutWireTitle": "Amps, wire and torque",
+  "tutWireBody": "Optional. If you know them, tap the numbers printed on the breaker and the wire. The app warns you if the wire is too thin for that breaker.",
+  "tutDirectoryTitle": "The whole panel in a list",
+  "tutDirectoryBody": "This button shows every breaker in a list. From there you can mark the ones you tightened, share the list or send it as a spreadsheet.",
+  "tutPanelsTitle": "More than one panel?",
+  "tutPanelsBody": "Tap the name to switch panels, add a new one or rename it. Each panel keeps its own data.",
+  "tutSearchTitle": "Search and Colors",
+  "tutSearchBody": "In Search, type a circuit number and see its color right away. In Colors you can use other wire colors if your job needs them.",
+  "tutSettingsTitle": "Settings",
+  "tutSettingsBody": "Change the language, dark mode and other options here. You can also watch this guide again."
 }

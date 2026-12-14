@@ -57,6 +57,20 @@ android {
             signingConfig = signingConfigs.findByName(if (buildsBundle) "upload" else "release")
         }
     }
+
+    // Algunos plugins traen librerías nativas para todas las ABI. Si el APK se
+    // compila solo para ARM (`--target-platform android-arm,android-arm64`),
+    // se quitan las de x86_64: sin libflutter.so para esa ABI, un dispositivo
+    // x86_64 la elegiría y la app no abriría.
+    val targetPlatforms = (project.findProperty("target-platform") as String?)?.split(",")
+    if (targetPlatforms != null) {
+        val abis = mapOf("android-arm" to "armeabi-v7a", "android-arm64" to "arm64-v8a", "android-x64" to "x86_64")
+        packaging {
+            jniLibs {
+                abis.filterKeys { it !in targetPlatforms }.values.forEach { excludes += "lib/$it/**" }
+            }
+        }
+    }
 }
 
 // Sin android/key.properties la versión de producción no se compila: nunca se

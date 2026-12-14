@@ -14,7 +14,7 @@ class SchemesScreen extends StatelessWidget {
     final store = StoreScope.of(context);
     final t = context.t;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: C.overlay,
       child: SafeArea(
         bottom: false,
         child: ListView(
@@ -22,10 +22,10 @@ class SchemesScreen extends StatelessWidget {
           children: [
             Text(
               t.colorSchemes,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: C.ink),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: C.ink),
             ),
             const SizedBox(height: 2),
-            Text(t.schemesSubtitle, style: const TextStyle(fontSize: 14, color: C.muted)),
+            Text(t.schemesSubtitle, style: TextStyle(fontSize: 14, color: C.muted)),
             const SizedBox(height: 16),
             SectionLabel(t.standard),
             const SizedBox(height: 10),
@@ -57,7 +57,7 @@ class SchemesScreen extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       t.newScheme,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: C.ink),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: C.ink),
                     ),
                   ],
                 ),
@@ -74,7 +74,6 @@ class SchemesScreen extends StatelessWidget {
     final t = context.t;
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
       barrierColor: const Color(0x8C0D1830),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (sheet) => SafeArea(
@@ -86,11 +85,11 @@ class SchemesScreen extends StatelessWidget {
             children: [
               Text(
                 schemeName(t, s),
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: C.ink),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: C.ink),
               ),
               Text(
                 '${s.voltage} · ${t.phasesCount(s.phases)} · ${t.notEditable}',
-                style: const TextStyle(fontSize: 14, color: C.muted),
+                style: TextStyle(fontSize: 14, color: C.muted),
               ),
               const SizedBox(height: 16),
               PrimaryButton(
@@ -140,7 +139,7 @@ class SchemeCard extends StatelessWidget {
     final colors = scheme.colors;
 
     return Tap(
-      color: Colors.white,
+      color: C.card,
       radius: 16,
       border: Border.all(color: inUse ? C.amber : C.line, width: inUse ? 2 : 1),
       onTap: onTap,
@@ -157,11 +156,11 @@ class SchemeCard extends StatelessWidget {
                     children: [
                       Text(
                         schemeName(t, scheme),
-                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: C.ink),
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: C.ink),
                       ),
                       Text(
                         '${scheme.voltage} · ${t.phasesCount(scheme.phases)}',
-                        style: const TextStyle(fontSize: 13, color: C.muted),
+                        style: TextStyle(fontSize: 13, color: C.muted),
                       ),
                     ],
                   ),
@@ -172,13 +171,10 @@ class SchemeCard extends StatelessWidget {
                     decoration: BoxDecoration(color: C.amberSoft, borderRadius: BorderRadius.circular(10)),
                     child: Text(
                       badge,
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: C.badgeText),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: C.badgeText),
                     ),
                   ),
-                if (showChevron) ...[
-                  const SizedBox(width: 8),
-                  const Ico(Ico.chevron, color: C.muted, size: 20),
-                ],
+                if (showChevron) ...[const SizedBox(width: 8), Ico(Ico.chevron, color: C.muted, size: 20)],
               ],
             ),
             const SizedBox(height: 10),
@@ -188,11 +184,7 @@ class SchemeCard extends StatelessWidget {
                   if (i > 0) const SizedBox(width: 6),
                   Expanded(
                     child: i < colors.length
-                        ? WirePill(
-                            colors[i],
-                            height: 28,
-                            text: '${phaseLetters[i]} · ${wireName(t, colors[i])}',
-                          )
+                        ? WirePill(colors[i], height: 28, text: '${phaseLetters[i]} · ${wireName(t, colors[i])}')
                         : const SizedBox(height: 28),
                   ),
                 ],

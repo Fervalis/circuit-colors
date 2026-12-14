@@ -115,7 +115,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
     final active = _active.clamp(0, _phases - 1);
     final t = context.t;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: C.overlay,
       child: Scaffold(
         body: SafeArea(
           child: Column(
@@ -145,7 +145,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                             TextField(
                               controller: _name,
                               textCapitalization: TextCapitalization.sentences,
-                              style: const TextStyle(fontSize: 16, color: C.ink),
+                              style: TextStyle(fontSize: 16, color: C.ink),
                               decoration: fieldDecoration(hint: t.nameHint),
                             ),
                           ),
@@ -157,7 +157,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                             t.voltage,
                             TextField(
                               controller: _voltage,
-                              style: const TextStyle(fontSize: 16, color: C.ink),
+                              style: TextStyle(fontSize: 16, color: C.ink),
                               decoration: fieldDecoration(hint: '120/208 V'),
                             ),
                           ),
@@ -187,8 +187,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                             Segmented(
                               labels: [t.lowShort, t.highShort],
                               selected: {if (_asLow) 0, if (_asHigh) 1},
-                              onChanged: (i) =>
-                                  setState(() => i == 0 ? _asLow = !_asLow : _asHigh = !_asHigh),
+                              onChanged: (i) => setState(() => i == 0 ? _asLow = !_asLow : _asHigh = !_asHigh),
                               trackColor: C.chipStrong,
                               height: 40,
                               radius: 12,
@@ -213,7 +212,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: C.card,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: C.line),
                       ),
@@ -222,7 +221,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                         children: [
                           Text(
                             t.colorForPhase(phaseLetters[active]),
-                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: C.ink),
+                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: C.ink),
                           ),
                           const SizedBox(height: 10),
                           GridView.count(
@@ -235,7 +234,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                             children: [for (final w in wirePalette) _swatch(w, active)],
                           ),
                           const SizedBox(height: 10),
-                          Text(t.reservedNote, style: const TextStyle(fontSize: 12, color: C.muted)),
+                          Text(t.reservedNote, style: TextStyle(fontSize: 12, color: C.muted)),
                         ],
                       ),
                     ),
@@ -249,10 +248,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                           foregroundColor: const Color(0xFFB3261E),
                           minimumSize: const Size(0, 48),
                         ),
-                        child: Text(
-                          t.deleteScheme,
-                          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
-                        ),
+                        child: Text(t.deleteScheme, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
                       ),
                     ],
                   ],
@@ -273,7 +269,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
   Widget _slot(int i, bool on) {
     final w = wireById(_colors[i]);
     return Tap(
-      color: Colors.white,
+      color: C.card,
       radius: 14,
       border: Border.all(color: on ? C.amber : C.line, width: 3),
       selected: on,
@@ -286,7 +282,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
           children: [
             Text(
               context.t.phaseLabel(phaseLetters[i]),
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: C.muted),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: C.muted),
             ),
             const SizedBox(height: 6),
             Container(
@@ -295,7 +291,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
               decoration: BoxDecoration(
                 color: w.color,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0x26000000)),
+                border: Border.all(color: C.wireRing),
               ),
               child: Text(
                 wireName(context.t, w),
@@ -314,13 +310,11 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
     return Opacity(
       opacity: off ? 0.4 : 1,
       child: Tap(
-        color: Colors.white,
+        color: C.card,
         radius: 12,
         border: Border.all(color: on ? C.ink : C.line, width: 2),
         selected: on,
-        semanticsLabel: off
-            ? context.t.reservedColor(wireName(context.t, w), w.reserved!)
-            : wireName(context.t, w),
+        semanticsLabel: off ? context.t.reservedColor(wireName(context.t, w), w.reserved!) : wireName(context.t, w),
         onTap: off ? null : () => setState(() => _colors[active] = w.id),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -331,13 +325,13 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
               decoration: BoxDecoration(
                 color: w.color,
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0x40000000)),
+                border: Border.all(color: C.wireRing),
               ),
             ),
             const SizedBox(height: 4),
             Text(
               wireName(context.t, w),
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: C.ink),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: C.ink),
             ),
           ],
         ),
@@ -348,7 +342,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
   Widget _preview() => Container(
     padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: C.card,
       borderRadius: BorderRadius.circular(16),
       border: Border.all(color: C.line),
     ),
@@ -363,7 +357,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                 child: Text(
                   '${2 * r - 1}',
                   textAlign: TextAlign.right,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: C.ink),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: C.ink),
                 ),
               ),
               const SizedBox(width: 8),
@@ -375,7 +369,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
                 width: 24,
                 child: Text(
                   '${2 * r}',
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: C.ink),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: C.ink),
                 ),
               ),
             ],
@@ -390,7 +384,7 @@ class _SchemeEditorScreenState extends State<SchemeEditorScreen> {
     decoration: BoxDecoration(
       color: w.color,
       borderRadius: BorderRadius.circular(9),
-      border: Border.all(color: const Color(0x26000000)),
+      border: Border.all(color: C.wireRing),
     ),
   );
 }

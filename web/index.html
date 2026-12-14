@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Colors · Wire color for every circuit</title>
+<meta name="description" content="Circuit Colors shows the wire color and phase of every circuit in a US panel: odd on the left, even on the right. Breaker labels, wire and torque, notes and photos. Free, no ads.">
+<link rel="canonical" href="https://circuit-colors.fervalis.com/">
+<link rel="alternate" hreflang="en" href="https://circuit-colors.fervalis.com/">
+<link rel="alternate" hreflang="es" href="https://circuit-colors.fervalis.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://circuit-colors.fervalis.com/">
+<meta property="og:title" content="Circuit Colors · Wire color for every circuit">
+<meta property="og:description" content="Phase and wire color of every circuit in a US panel. Breaker labels, wire and torque, notes and photos. Free and open source.">
+<meta property="og:image" content="https://circuit-colors.fervalis.com/assets/og-en-v2.png">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=17c62317">
+<script>
+  // Primera visita con el navegador en español: versión en español. Solo
+  // desde la portada y solo si no se llegó desde este mismo sitio (así el
+  // enlace «English» siempre funciona).
+  try {
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    var fromSite = document.referrer.indexOf(location.origin) === 0;
+    if (/^es\b/i.test(lang) && !fromSite) location.replace('/es/');
+  } catch (e) {}
+</script>
+</head>
+<body class="home">
+<header class="top"><div class="wide bar">
+  <a class="brand" href="/"><img src="/assets/icon.svg" width="32" height="32" alt=""> Circuit Colors</a>
+  <nav class="lang"><a href="/" aria-current="page">English</a><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</div></header>
+<main><div class="wide">
+
+<section class="hero2">
+  <div>
+    <div class="app-id"><img src="/assets/icon.svg" width="64" height="64" alt=""><span>Circuit Colors</span></div>
+    <h1>The wire color of every circuit</h1>
+    <p class="lead">Tap a circuit and see its phase and wire color at a glance. Built for the standard US panel: odd circuits on the left, even on the right, phases A, B and C repeating every row.</p>
+    <div class="wires">
+      <span class="w-black">A · Black</span><span class="w-red">B · Red</span><span class="w-blue">C · Blue</span>
+    </div>
+    <div class="wires">
+      <span class="w-brown">A · Brown</span><span class="w-yellow">B · Yellow</span><span class="w-purple">C · Purple</span>
+    </div>
+    <div class="cta">
+      <span class="pill">Android · <b>Coming soon</b> to Google Play</span>
+      <span class="pill"><a href="https://github.com/fervalis/circuit-colors/releases">Download the APK</a></span>
+    </div>
+  </div>
+  <div class="phone"><img src="/assets/screens/en/1-panel-v3.webp" width="540" height="1080" alt="Panel with phase colors and breaker labels"></div>
+</section>
+
+<section class="block">
+  <h2>See it in action</h2>
+  <p class="sub">Swipe to see more.</p>
+  <div class="shots">
+    <figure><div class="phone"><img src="/assets/screens/en/1-panel-v3.webp" width="540" height="1080" loading="lazy" alt="Panel screen with labels"></div><figcaption>The whole panel, by phase</figcaption></figure>
+    <figure><div class="phone"><img src="/assets/screens/en/2-breaker-v3.webp" width="540" height="1080" loading="lazy" alt="Breaker sheet with its label and poles"></div><figcaption>Tap the circuit above or below to join poles</figcaption></figure>
+    <figure><div class="phone"><img src="/assets/screens/en/3-notes-v3.webp" width="540" height="1080" loading="lazy" alt="Notes and photos of a breaker"></div><figcaption>Notes and photos for each breaker</figcaption></figure>
+    <figure><div class="phone"><img src="/assets/screens/en/4-wire-v3.webp" width="540" height="1080" loading="lazy" alt="Amperage, wire gauge and torque"></div><figcaption>Amperage, wire and torque, with an NEC check</figcaption></figure>
+    <figure><div class="phone"><img src="/assets/screens/en/5-wires-v3.webp" width="540" height="1080" loading="lazy" alt="Wires and torque view of the panel"></div><figcaption>Wires and torque for the whole panel</figcaption></figure>
+    <figure><div class="phone"><img src="/assets/screens/en/6-directory-v3.webp" width="540" height="1080" loading="lazy" alt="Panel directory"></div><figcaption>Directory to share or export as CSV</figcaption></figure>
+    <figure><div class="phone"><img src="/assets/screens/en/7-search-v3.webp" width="540" height="1080" loading="lazy" alt="Find a circuit"></div><figcaption>Type a number, get the color</figcaption></figure>
+    <figure><div class="phone"><img src="/assets/screens/en/8-dark-v3.webp" width="540" height="1080" loading="lazy" alt="Panel in dark mode"></div><figcaption>Light or dark, or like your phone</figcaption></figure>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Made for the job site</h2>
+  <div class="features">
+    <div class="card"><h3>Low and high voltage</h3><p>Black, red and blue for 120/208 V; brown, yellow and purple for 277/480 V. Switch with one tap.</p></div>
+    <div class="card"><h3>Several panels</h3><p>Save every panel of the job: each keeps its name, size, voltage and breakers. Duplicate one to start the next.</p></div>
+    <div class="card"><h3>1, 2 and 3-pole breakers</h3><p>Tap the circuit above or below to join it to the breaker. Its poles are joined on the panel, so you see which phases it takes.</p></div>
+    <div class="card"><h3>Wire and torque</h3><p>Record each breaker's amperage, wire gauge and material, and the torque to apply in lb-in or N·m. Check off the ones you've tightened.</p></div>
+    <div class="card"><h3>NEC reminder</h3><p>A warning when a breaker is larger than its wire allows under NEC 240.4(D) and Table 310.16. You can turn it off.</p></div>
+    <div class="card"><h3>Notes and photos</h3><p>Write notes and add up to six photos to each breaker, taken with the camera or picked from your gallery.</p></div>
+    <div class="card"><h3>Directory and CSV</h3><p>The panel directory with labels, wire, torque and notes, ready to share or to export as a CSV for a spreadsheet.</p></div>
+    <div class="card"><h3>Custom colors</h3><p>Use your area's or your company's color code: pick the color of each phase and give the scheme a name.</p></div>
+    <div class="card"><h3>Find a circuit fast</h3><p>A big keypad tells you the phase, the color and which side and row of the panel it's on.</p></div>
+    <div class="card"><h3>Dark mode</h3><p>Light, dark or following your phone. Pick the look of the circuits too, from colored strips to classic pills.</p></div>
+    <div class="card"><h3>Screen stays on</h3><p>The screen doesn't turn off while you work in front of the panel. You can turn this off in Settings.</p></div>
+    <div class="card"><h3>Quick tutorial</h3><p>A short tour on first launch shows where everything is. You can see it again from Settings.</p></div>
+  </div>
+  <p class="note">Color codes vary by place, building and contractor. Always follow the identification posted at the panel and your local code, and verify with a tester before working.</p>
+</section>
+
+<section class="block">
+  <h2>Private, free and open source</h2>
+  <ul class="privacy-box">
+    <li>No account, no ads, no tracking</li>
+    <li>No internet permission: it can't send your data</li>
+    <li>Everything stays on your phone, photos included</li>
+    <li>Free software under the GNU GPL v3</li>
+    <li>English and Spanish</li>
+  </ul>
+  <p><a href="/privacy">Read the Privacy Policy</a> · <a href="https://github.com/fervalis/circuit-colors">Source code</a></p>
+</section>
+
+<section class="block">
+  <h2>Ideas and suggestions</h2>
+  <p>Does your area use another color code, or is something missing? Write to <a href="mailto:support@circuit-colors.fervalis.com">support@circuit-colors.fervalis.com</a> or open an issue on <a href="https://github.com/fervalis/circuit-colors/issues">GitHub</a>. You can also do it from <em>Settings → Suggestions</em> in the app.</p>
+</section>
+
+</div></main>
+<footer><div class="wide"><a href="/privacy">Privacy Policy</a><a href="mailto:support@circuit-colors.fervalis.com">Support</a><a href="https://github.com/fervalis/circuit-colors">Source code</a><span>© 2026 Fervalis</span></div></footer>
+</body>
+</html>

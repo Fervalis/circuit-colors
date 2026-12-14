@@ -14,12 +14,16 @@
 
 Sube `version:` en `pubspec.yaml` antes.
 
-- APK: `flutter build apk --release`
 - Google Play: `flutter build appbundle --release`
-- Los APK y AAB se dejan en `dist/<versión>/` (fuera de git) con `SHA256SUMS.txt`.
+- APK universal ARM: `flutter build apk --release --target-platform android-arm,android-arm64`
+- APK por procesador: `flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 -P force-version-code-ignoring-abi=true`
+- Los APK y el AAB se dejan en `dist/<versión>+<build>/` (fuera de git) con `SHA256SUMS.txt` y la ficha de Play. Detalles y textos de la tienda en `docs/PUBLISHING.md`.
 
 ## Versiones
 
 - **1.0.0+1:** primera versión (solo español).
 - **1.1.0+2:** icono propio, inglés por defecto y español según el idioma principal del teléfono (cualquier otro idioma → inglés), pantalla siempre encendida mientras la app está abierta.
 - **1.2.0+3:** Ajustes (idioma: automático, English, Español; pantalla encendida, activada por defecto; acerca de y licencias), el botón «Aplicar» del tamaño del panel se actualiza al escribir. Licencia GPL-3.0.
+- **1.3.0+4:** etiquetas de breakers guardadas al escribir, con su número de polos (un breaker de 2 o 3 polos agrupa sus circuitos), visibles en el panel y en la búsqueda; las de 1.2.0 (por circuito) se convierten en breakers de 1 polo. Ajustes: compartir el directorio del panel, borrar todas las etiquetas, sugerencias por correo (`support@circuit-colors.fervalis.com`) o en GitHub, política de privacidad y código fuente. Un breaker nuevo se abre con 1 polo. Compilada en `dist/1.3.0+4/`, no publicada.
+- **1.4.0+5:** varios paneles (cada uno con nombre, tamaño, voltaje y etiquetas; los esquemas de colores son comunes). Se cambia tocando el nombre del panel en la cabecera; crear, duplicar, cambiar nombre y borrar (nunca el último). Los datos de 1.3.0 pasan a «Panel principal» y se borran las claves sueltas (`count`, `voltage`, `breakers`, `labels`); ahora se guardan en `panels` y `currentPanel`. Los breakers de 2 y 3 polos se ven unidos en el panel (2P/3P y una barra entre polos); mantener pulsado un circuito abre su breaker.
+- **1.5.0+6:** cable y torque por breaker (amperaje, calibre AWG/kcmil, Cu/Al, torque guardado en lb-in, fecha de apriete, aviso NEC 240.4(D) revisable); por panel, marca y torque por defecto por rango de calibre (claves `brand` y `torques` en `panels`); vista Cables y torque, directorio con lista de apriete y CSV; preferencias `torqueUnit`, `necCheck`, `wiresView` y `tutorialSeen` (tutorial de primer arranque, con fragmentos de capturas reales en `assets/tutorial/`, ver `tool/tutorial/README.md`). El aviso NEC cubre 14–10 AWG con 240.4(D) y calibres mayores con la tabla 310.16 a 75 °C y 240.4(B). Tarjeta unida para 2 y 3 polos sin etiqueta 2P/3P.

@@ -5,10 +5,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'l10n/app_localizations.dart';
+import 'src/photos.dart';
 
 import 'src/screens/lookup_screen.dart';
 import 'src/screens/panel_screen.dart';
 import 'src/screens/schemes_screen.dart';
+import 'src/screens/tutorial_screen.dart';
 import 'src/store.dart';
 import 'src/ui.dart';
 
@@ -18,7 +20,10 @@ Future<void> main() async {
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Lato'], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
-  runApp(CircuitColorsApp(store: AppStore(prefs)));
+  final store = AppStore(prefs);
+  runApp(CircuitColorsApp(store: store));
+  // Photos left behind by a replaced breaker are removed on the next start.
+  initPhotos().then((_) => cleanPhotos(store.usedPhotos)).ignore();
 }
 
 /// The phone's main language if the app has it, English otherwise.
@@ -65,20 +70,43 @@ class _CircuitColorsAppState extends State<CircuitColorsApp> with WidgetsBinding
   }
 
   @override
+  void didChangePlatformBrightness() {
+    if (widget.store.theme == AppTheme.system) setState(() {});
+  }
+
+  // The palette in C is read at build time, so a theme change marks every
+  // element for rebuild, const widgets included.
+  void _applyTheme(BuildContext context) {
+    final dark = switch (widget.store.theme) {
+      AppTheme.light => false,
+      AppTheme.dark => true,
+      AppTheme.system => WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark,
+    };
+    if (dark == C.dark) return;
+    C.dark = dark;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) rebuildAll(this.context);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) => StoreScope(
     store: widget.store,
     child: ListenableBuilder(
       listenable: widget.store,
-      builder: (context, _) => MaterialApp(
-        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        debugShowCheckedModeBanner: false,
-        localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: widget.store.language == null ? null : Locale(widget.store.language!),
-        localeListResolutionCallback: resolveLocale,
-        theme: buildTheme(),
-        home: const HomeShell(),
-      ),
+      builder: (context, _) {
+        _applyTheme(context);
+        return MaterialApp(
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+          debugShowCheckedModeBanner: false,
+          localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: widget.store.language == null ? null : Locale(widget.store.language!),
+          localeListResolutionCallback: resolveLocale,
+          theme: buildTheme(),
+          home: const HomeShell(),
+        );
+      },
     ),
   );
 }
@@ -93,6 +121,15 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _tab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // First run: offer the tour once; it can be skipped on any page.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !StoreScope.read(context).tutorialSeen) Navigator.of(context).push(TutorialScreen.route());
+    });
+  }
 
   void setTab(int t) => setState(() => _tab = t);
 
@@ -119,8 +156,8 @@ class _BottomBar extends StatelessWidget {
     final t = context.t;
     final items = [(t.tabPanel, Ico.panel), (t.tabSearch, Ico.search), (t.tabColors, Ico.colors)];
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: C.card,
         border: Border(top: BorderSide(color: C.line)),
       ),
       child: SafeArea(

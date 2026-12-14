@@ -49,3 +49,6 @@ app.*.map.json
 
 # Release builds
 /dist/
+
+# Cloudflare wrangler (local cache of web deploys)
+.wrangler/

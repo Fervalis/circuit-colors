@@ -69,7 +69,7 @@ class _SizeScreenState extends State<SizeScreen> {
     final last = CircuitInfo(_n, scheme);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: C.overlay,
       child: Scaffold(
         body: SafeArea(
           child: Column(
@@ -107,17 +107,13 @@ class _SizeScreenState extends State<SizeScreen> {
                                     if (typed != null) setState(() => _n = normalizeCount(typed));
                                   },
                                   onSubmitted: (_) => _commitField(),
-                                  style: const TextStyle(
-                                    fontSize: 40,
-                                    fontWeight: FontWeight.w900,
-                                    color: C.ink,
-                                  ),
+                                  style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: C.ink),
                                   decoration: InputDecoration(
                                     isDense: true,
                                     contentPadding: const EdgeInsets.symmetric(vertical: 8),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(16),
-                                      borderSide: const BorderSide(color: C.ink, width: 2),
+                                      borderSide: BorderSide(color: C.ink, width: 2),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(16),
@@ -131,7 +127,7 @@ class _SizeScreenState extends State<SizeScreen> {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          Text(context.t.sizeHelp, style: const TextStyle(fontSize: 13, color: C.muted)),
+                          Text(context.t.sizeHelp, style: TextStyle(fontSize: 13, color: C.muted)),
                         ],
                       ),
                     ),
@@ -149,7 +145,7 @@ class _SizeScreenState extends State<SizeScreen> {
                         for (final p in presets)
                           Tap(
                             radius: 12,
-                            color: p == _n ? C.ink : Colors.white,
+                            color: p == _n ? C.ink : C.card,
                             border: Border.all(color: p == _n ? C.ink : C.lineStrong),
                             selected: p == _n,
                             onTap: () {
@@ -162,7 +158,7 @@ class _SizeScreenState extends State<SizeScreen> {
                                 style: TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w900,
-                                  color: p == _n ? Colors.white : C.ink,
+                                  color: p == _n ? C.onInk : C.ink,
                                 ),
                               ),
                             ),
@@ -178,21 +174,14 @@ class _SizeScreenState extends State<SizeScreen> {
                           const SizedBox(height: 10),
                           SizedBox(
                             height: 28,
-                            child: CustomPaint(
-                              painter: _RowsPainter(rows, scheme.colors.map((c) => c.color).toList()),
-                            ),
+                            child: CustomPaint(painter: _RowsPainter(rows, scheme.colors.map((c) => c.color).toList())),
                           ),
                           const SizedBox(height: 10),
                           Row(
                             children: [
                               Expanded(child: _stat(context.t.rows, '$rows')),
                               const SizedBox(width: 8),
-                              Expanded(
-                                child: _stat(
-                                  context.t.lastCircuit,
-                                  '$_n · ${wireName(context.t, last.wire)}',
-                                ),
-                              ),
+                              Expanded(child: _stat(context.t.lastCircuit, '$_n · ${wireName(context.t, last.wire)}')),
                             ],
                           ),
                         ],
@@ -203,15 +192,13 @@ class _SizeScreenState extends State<SizeScreen> {
               ),
               Container(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: C.card,
                   border: Border(top: BorderSide(color: C.line)),
                 ),
                 child: Row(
                   children: [
-                    Expanded(
-                      child: SecondaryButton(context.t.reset, height: 56, onTap: () => _set(defaultCircuits)),
-                    ),
+                    Expanded(child: SecondaryButton(context.t.reset, height: 56, onTap: () => _set(defaultCircuits))),
                     const SizedBox(width: 8),
                     Expanded(
                       flex: 2,
@@ -230,7 +217,7 @@ class _SizeScreenState extends State<SizeScreen> {
   Widget _card(Widget child) => Container(
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: C.card,
       borderRadius: BorderRadius.circular(20),
       border: Border.all(color: C.line),
     ),
@@ -251,7 +238,7 @@ class _SizeScreenState extends State<SizeScreen> {
       child: Center(
         child: Text(
           label,
-          style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: C.ink),
+          style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: C.ink),
         ),
       ),
     ),
@@ -260,10 +247,10 @@ class _SizeScreenState extends State<SizeScreen> {
   Widget _stat(String label, String value) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(label, style: const TextStyle(fontSize: 14, color: C.muted)),
+      Text(label, style: TextStyle(fontSize: 14, color: C.muted)),
       Text(
         value,
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: C.ink),
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: C.ink),
       ),
     ],
   );
