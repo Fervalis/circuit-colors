@@ -103,12 +103,13 @@ Ideas or a color code we should add? Settings → Suggestions, or support@circui
 **Notas de la versión 1.5.0:**
 
 ```
-• Wire and torque per breaker: amperage, wire size, copper or aluminum, torque (lb-in or N·m) and the date it was tightened.
-• New Wires & torque view on the panel, and a panel directory that works as a tightening checklist, with filters, share and CSV export.
-• Panel values: breaker brand and default torque by wire size.
-• Optional NEC notice when a breaker is too large for its wire (240.4(D) and Table 310.16).
-• A tutorial with screenshots on first launch, also in Settings.
-• 2 and 3-pole breakers now show as one joined card.
+• Wire and torque per breaker: amps, wire size, Cu/Al, torque and tightened date.
+• Notes and up to 6 photos per breaker.
+• Dark mode and a choice of circuit styles.
+• Join 2 and 3-pole breakers by tapping the circuit above or below.
+• Wires & torque view, and a panel directory to share or export as CSV.
+• Optional NEC notice when a breaker is too large for its wire.
+• A short tutorial on first launch.
 ```
 
 **Notas de la versión 1.4.0:**
@@ -183,12 +184,13 @@ Los códigos de colores cambian según el lugar, el edificio y el contratista. S
 **Notas de la versión 1.5.0:**
 
 ```
-• Cable y torque por breaker: amperaje, calibre, cobre o aluminio, torque (lb-in o N·m) y fecha de apriete.
-• Nueva vista Cables y torque en el panel, y un directorio del panel que sirve como lista de apriete, con filtros, compartir y exportar a CSV.
-• Valores del panel: marca de los breakers y torque por defecto según el calibre.
-• Aviso opcional del NEC cuando un breaker es demasiado grande para su cable (240.4(D) y tabla 310.16).
-• Un tutorial con capturas al abrir la app por primera vez, también en Ajustes.
-• Los breakers de 2 y 3 polos se ven como una sola tarjeta unida.
+• Cable y torque por breaker: amperaje, calibre, Cu/Al, torque y fecha de apriete.
+• Notas y hasta 6 fotos por breaker.
+• Modo oscuro y varios estilos de circuito.
+• Une breakers de 2 y 3 polos tocando el circuito de arriba o de abajo.
+• Vista Cables y torque y directorio del panel para compartir o exportar en CSV.
+• Aviso opcional del NEC cuando un breaker es grande para su cable.
+• Un tutorial corto al abrir la app por primera vez.
 ```
 
 **Notas de la versión 1.4.0:**
