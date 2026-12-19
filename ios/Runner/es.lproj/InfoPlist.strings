@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Circuit Colors";
+"NSCameraUsageDescription" = "Circuit Colors usa la cámara para tomar fotos de cada breaker y sus etiquetas. Las fotos se quedan en este dispositivo.";
+"NSPhotoLibraryUsageDescription" = "Circuit Colors te permite elegir fotos de cada breaker de tu fototeca. Las fotos se quedan en este dispositivo.";
